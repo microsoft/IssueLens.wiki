@@ -2,6 +2,7 @@ Welcome to the IssueLens wiki!
 
 ## Architecture
 
+- [Foundry model authentication](Foundry-Model-Authentication): Microsoft Entra-only inference, token lifecycle, configuration, and identity/migration guidance.
 - The deployed IssueLens orchestrator runtime prompt is maintained at [`agents/issuelens.md`](https://github.com/microsoft/IssueLens/blob/651faa37a518abaf805d83cb6e903f2052ba50e0/agents/issuelens.md). It is intentionally separate from repository-maintenance instructions.
 - [`.github/copilot-instructions.md`](https://github.com/microsoft/IssueLens/blob/651faa37a518abaf805d83cb6e903f2052ba50e0/.github/copilot-instructions.md) provides guidance for GitHub Copilot coding assistants maintaining this repository; it is not the deployed orchestrator runtime prompt.
 - Large-change investigation uses existing GitHub MCP reads in ordinary agent turns: PR file pages and commit file pages can be requested through page 3,000 (subject to GitHub's 3,000-file ceiling). `get_commit` defaults to `stats` (no patches); callers request `full_patch` explicitly when needed. The read-only `change-analysis` skill is preloaded for triage, planning, and team-memory, and requires source revalidation and explicit reporting of incomplete evidence rather than a separate analysis runtime. Source: PR [#35](https://github.com/microsoft/IssueLens/pull/35), merge commit [`df2d74fa007d468dab9f6137cfed4ef4ccaa92df`](https://github.com/microsoft/IssueLens/commit/df2d74fa007d468dab9f6137cfed4ef4ccaa92df).
