@@ -1,5 +1,13 @@
 Welcome to the IssueLens wiki!
 
+## Project documentation
+
+- [README](https://github.com/microsoft/IssueLens/blob/cdc30c04aa325859cc50cccc530d791c5477eb05/README.md): short public overview, capabilities, example requests, and getting-started links.
+- [Contributing](https://github.com/microsoft/IssueLens/blob/cdc30c04aa325859cc50cccc530d791c5477eb05/CONTRIBUTING.md): development setup, repository layout, agent/skill maintenance, local checks, CI, and pull request guidance. Keep contributor instructions here rather than expanding the public overview.
+- [Setup and usage guide](https://github.com/microsoft/IssueLens/blob/cdc30c04aa325859cc50cccc530d791c5477eb05/docs/guide.md): local execution, configuration, protocols/media, automation, team memory, Foundry authentication, deployment, and troubleshooting, with a topic table of contents. Operational details belong here; older commit-pinned README citations elsewhere in this wiki remain historical evidence.
+
+Source: [microsoft/IssueLens#48](https://github.com/microsoft/IssueLens/pull/48), merged at [`cdc30c04aa325859cc50cccc530d791c5477eb05`](https://github.com/microsoft/IssueLens/commit/cdc30c04aa325859cc50cccc530d791c5477eb05), also the inspected push-after/source-tip revision. Documentation-contract tests now target the contributor guide for CI instructions and the setup guide for operational details. This documentation/test reorganization changes no runtime code, agent prompts, or workflow files and does not establish deployment. The 12-file inventory and merged blob identities were checked; 11 PR patches were inspected, while the oversized README patch was replaced by a full merged README read. Tests were inspected, not executed during maintenance.
+
 ## Architecture
 
 - [Foundry model authentication](Foundry-Model-Authentication): Microsoft Entra-only inference, token lifecycle, configuration, and identity/migration guidance.
