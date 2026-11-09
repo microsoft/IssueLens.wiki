@@ -20,6 +20,18 @@ A tool performs one logical operation. Validation, authorization, scoped authent
 
 The owning agent decides whether to correct inputs, inspect state, reconcile, make a separately authorized call, or ask for human direction. Recovery does not expand repository scope, write authorization, privacy access, or resource budgets. Unknown write outcomes require inspection rather than blind repetition. The merged change does not introduce an additional recovery skill or a new default agent retry cap.
 
+## Confidentiality profiles and GitHub access
+
+Default hosted invocations and ordinary Responses chat use a public-only profile. Repository, policy, pinned/indexed search, wiki, and issue-image paths require canonical GitHub metadata showing the requested repository is public before access and recheck visibility before releasing results; visibility is not cached. Public asset downloads omit App credentials. Public reads can still use repository-scoped App authentication for rate limits and bounded anonymous fallback where supported. Separately authorized team-memory publication remains available only for public source and wiki destinations and does not let prompt or policy text change the profile.
+
+Private-inclusive duplicate analysis is a separate, explicitly selected `internal-analysis` Responses profile. Each turn requires `issuelens_access=internal-analysis` metadata in a different conversation and a nonempty platform identity supplied by trusted Foundry ingress. The mode adds no App installation access: each non-public repository still needs scoped App read permission. It exposes repository reads and read-only configuration only—no issue, PR, or wiki writes; reactions; notifications; delegation; toolbox; shell; local files; persistent memory; or publication/handoff to a public session.
+
+Sessions are isolated by platform user, confidentiality profile, and conversation. A live conversation cannot switch profiles; previous-response references and imported assistant, system, or tool history are rejected. User prose, attachments, repository policy, and payload metadata outside the explicit host selection cannot expand the tool or agent catalog.
+
+These checks are not an atomic lock on GitHub visibility changes and do not classify caller-supplied text, attachments, or data acquired while it was public. The merged source also does not establish trusted ingress, hosted routing, deployment, or production remediation.
+
+Source: [microsoft/IssueLens#61](https://github.com/microsoft/IssueLens/pull/61), merged to `main` at [`fa7d901f659477afc76875f73107b9df4b273dd2`](https://github.com/microsoft/IssueLens/commit/fa7d901f659477afc76875f73107b9df4b273dd2), also the verified push-after/source-tip revision. The complete 16-path PR manifest matched GitHub's changed-file count; merged host, prompt, MCP boundary, documentation, and focused regression evidence were inspected. Tests were inspected, not executed during maintenance.
+
 ## Wiki publication and concurrency
 
 The writer attempts at most one atomic publication against the supplied `expected_base`. The new commit has that base as its sole parent, and publication uses an exact-old-ref compare-and-swap rather than a force update. `expected_wiki_repository` remains a paired destination precondition, not a destination override.
